@@ -14,28 +14,50 @@ en el Módulo 1) y hacer el seguimiento posterior.
 
 > No se usa el ORM de Django (es para bases SQL). El dominio vive en MongoDB.
 
-## Cómo levantarlo localmente
+## Cómo ejecutarlo
 
-```bash
-# 1. Clonar y entrar
+**Prototipo desplegado (Render):** https://adopciones-tr-onrender-com.onrender.com
+(comprobación rápida: `/api/adopciones/salud` responde `{"estado":"ok","modulo":3,"nombre":"adopciones"}`).
+
+> Render usa el plan gratuito: el servicio y el núcleo del docente **se duermen**.
+> La primera petición puede tardar entre 30 y 60 segundos; reintenta antes de dar por caído el servicio.
+
+### Requisitos
+
+- **Python 3.11 o superior** (recomendado 3.12 o 3.13) y **Git**.
+- Una base **MongoDB**: la cadena `MONGO_URI` de Atlas (o `mongodb://localhost:27017` si tienes Mongo local).
+- Este proyecto es **Python/Django: no usa npm** (no hay `package.json`; no se ejecuta `npm install`).
+
+### Pasos en local
+
+**Windows (PowerShell)**
+
+```powershell
 git clone https://github.com/KuroMint0/ES3-M3-Ingenieria-Software
 cd ES3-M3-Ingenieria-Software
-
-# 2. Entorno virtual e instalación
 python -m venv .venv
-Windows: .venv\Scripts\activate        # source .venv/bin/activate
+.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-
-# 3. Variables de entorno
-Windows: copy .env.example .env            
-#   edita .env: pon tu MONGO_URI (Atlas o mongodb://localhost:27017)
-
-# 4. Levantar
-python manage.py runserver       # http://localhost:8000
+copy .env.example .env
 ```
 
-Abre `http://localhost:8000`: inicia sesión con un usuario de prueba del núcleo y
-prueba el botón **GET /api/adopciones/disponibles**.
+**Linux / macOS**
+
+```bash
+git clone https://github.com/KuroMint0/ES3-M3-Ingenieria-Software
+cd ES3-M3-Ingenieria-Software
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+```
+
+Luego, en ambos casos:
+
+1. Edita `.env` y define `MONGO_URI` (y `MONGO_DB=tr_adopciones`). El `.env` **no se sube al repositorio**.
+2. *(Opcional, primera vez)* `python manage.py sembrar_demo` crea los índices y los datos de prueba.
+   Escribe en la base indicada en `MONGO_URI`: si es una base compartida, avisa al equipo antes.
+3. Levanta el servidor: `python manage.py runserver`
+4. Abre http://localhost:8000 e inicia sesión con un usuario de prueba (ver más abajo).
 
 ## Variables de entorno
 
