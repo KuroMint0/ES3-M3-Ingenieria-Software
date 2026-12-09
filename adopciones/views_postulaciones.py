@@ -67,7 +67,12 @@ def procesar_creacion_postulacion(request):
     if resp_animal.status_code == 401:
         return error(401, 'TOKEN_INVALIDO', 'El token no es válido o expiró')
     animal = _json(resp_animal)
-    if resp_animal.status_code != 200 or not isinstance(animal, dict):
+    if resp_animal.status_code == 403:
+        # El M1 solo deja a un vecino consultar SUS animales: un 403 significa que el
+        # animal existe pero no es del postulante (caso normal al adoptar). Su
+        # disponibilidad se valida en el Paso 6 con la publicación (HU-04/HU-13).
+        animal = {}
+    elif resp_animal.status_code != 200 or not isinstance(animal, dict):
         return error(503, 'NUCLEO_NO_DISPONIBLE', 'No se pudo consultar el registro de animales')
 
     # --- Paso 5: animal fallecido -------------------------------------------------
