@@ -113,11 +113,11 @@
       padding: .2rem .75rem; border-radius: 999px;
     }
     .animal-card dl {
-      display: grid; grid-template-columns: auto 1fr; gap: .4rem .8rem; width: 100%; margin: .5rem 0 0;
-      text-align: left; background: #f6fafa; border-radius: 10px; padding: .7rem .8rem;
+      display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .4rem .6rem; width: 100%; margin: .5rem 0 0;
+      text-align: left; background: #f6fafa; border-radius: 10px; padding: .7rem .65rem;
     }
-    .animal-card dt { font-weight: 600; color: var(--suave); font-size: .88rem; }
-    .animal-card dd { margin: 0; min-width: 0; overflow-wrap: break-word; font-size: .9rem; font-variant-numeric: tabular-nums; }
+    .animal-card dt { font-weight: 600; color: var(--suave); font-size: .82rem; }
+    .animal-card dd { margin: 0; min-width: 0; overflow-wrap: break-word; font-size: .86rem; }
     /* Orden visual fijo: nombre, código, estado, foto, descripción, datos, acciones */
     .animal-card > h3 { order: 1; }
     .animal-card > .muted { order: 2; }
@@ -1092,15 +1092,12 @@
       }
       mostrar('avisoPostular', '', false);
       for (const animal of animales) {
-        const card = document.createElement('article');
-        card.className = 'animal-card';
-        const titulo = document.createElement('h3');
-        titulo.textContent = animal.animalId;
+        const card = crearTarjetaAnimal(animal);
         const boton = document.createElement('button');
         boton.type = 'button';
         boton.textContent = 'Postular';
         boton.onclick = () => abrirFormulario(animal.animalId);
-        card.append(titulo, boton);
+        card.appendChild(boton);
         contenedor.appendChild(card);
       }
     }
@@ -1109,6 +1106,7 @@
       document.getElementById('animalElegido').textContent = animalId;
       document.getElementById('formPostulacion').dataset.animalId = animalId;
       document.getElementById('formPostulacion').hidden = false;
+      document.getElementById('formPostulacion').scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
     function cerrarFormulario() {
@@ -1311,6 +1309,44 @@
       lista.append(termino, descripcion);
     }
 
+    function crearTarjetaAnimal(animal) {
+      const card = document.createElement('article');
+      card.className = 'animal-card';
+      const title = document.createElement('h3');
+      title.textContent = valorAnimal(animal, 'nombre');
+      const id = document.createElement('p');
+      id.className = 'muted';
+      id.textContent = valorAnimal(animal, 'animalId');
+      const details = document.createElement('dl');
+      if (animal.estado === 'disponible') {
+        const estado = document.createElement('p');
+        estado.className = 'estado-disponible';
+        estado.textContent = 'Disponible para adopción';
+        card.appendChild(estado);
+      }
+      const fotografia = urlFotografiaSegura(animal.fotografia);
+      if (fotografia) {
+        const imagen = document.createElement('img');
+        imagen.src = fotografia;
+        imagen.alt = `Fotografía de ${valorAnimal(animal, 'nombre')}`;
+        imagen.loading = 'lazy';
+        imagen.referrerPolicy = 'no-referrer';
+        imagen.addEventListener('error', () => imagen.remove(), { once: true });
+        card.appendChild(imagen);
+      }
+      if (typeof animal.descripcion === 'string' && animal.descripcion.trim()) {
+        const descripcion = document.createElement('p');
+        descripcion.textContent = animal.descripcion;
+        card.appendChild(descripcion);
+      }
+      agregarDetalle(details, 'Especie', valorAnimal(animal, 'especie'));
+      agregarDetalle(details, 'Raza', valorAnimal(animal, 'raza'));
+      agregarDetalle(details, 'Edad aproximada', valorAnimal(animal, 'edadAproximada'));
+      agregarDetalle(details, 'Microchip', valorAnimal(animal, 'microchip'));
+      card.append(title, id, details);
+      return card;
+    }
+
     function mostrarAnimales(animales) {
       animalCards.replaceChildren();
       if (!animales.length) {
@@ -1320,41 +1356,7 @@
 
       setStatus(disponiblesStatus, `${animales.length} animal(es) disponible(s).`, 'ok');
       for (const animal of animales) {
-        const card = document.createElement('article');
-        card.className = 'animal-card';
-        const title = document.createElement('h3');
-        title.textContent = valorAnimal(animal, 'nombre');
-        const id = document.createElement('p');
-        id.className = 'muted';
-        id.textContent = valorAnimal(animal, 'animalId');
-        const details = document.createElement('dl');
-        if (animal.estado === 'disponible') {
-          const estado = document.createElement('p');
-          estado.className = 'estado-disponible';
-          estado.textContent = 'Disponible para adopción';
-          card.appendChild(estado);
-        }
-        const fotografia = urlFotografiaSegura(animal.fotografia);
-        if (fotografia) {
-          const imagen = document.createElement('img');
-          imagen.src = fotografia;
-          imagen.alt = `Fotografía de ${valorAnimal(animal, 'nombre')}`;
-          imagen.loading = 'lazy';
-          imagen.referrerPolicy = 'no-referrer';
-          imagen.addEventListener('error', () => imagen.remove(), { once: true });
-          card.appendChild(imagen);
-        }
-        if (typeof animal.descripcion === 'string' && animal.descripcion.trim()) {
-          const descripcion = document.createElement('p');
-          descripcion.textContent = animal.descripcion;
-          card.appendChild(descripcion);
-        }
-        agregarDetalle(details, 'Especie', valorAnimal(animal, 'especie'));
-        agregarDetalle(details, 'Raza', valorAnimal(animal, 'raza'));
-        agregarDetalle(details, 'Edad aproximada', valorAnimal(animal, 'edadAproximada'));
-        agregarDetalle(details, 'Microchip', valorAnimal(animal, 'microchip'));
-
-        card.append(title, id, details);
+        const card = crearTarjetaAnimal(animal);
 
         if (perfil === 'vecino') {
           const btnElegir = document.createElement('button');
@@ -1363,6 +1365,7 @@
           btnElegir.textContent = 'Postular a este animal';
           btnElegir.addEventListener('click', () => {
             document.getElementById('postAnimalId').value = animal.animalId;
+            mostrarTab('postular');
             postularPanel.scrollIntoView({ behavior: 'smooth' });
           });
           card.appendChild(btnElegir);
