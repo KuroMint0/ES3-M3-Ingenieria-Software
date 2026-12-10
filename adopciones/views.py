@@ -35,7 +35,10 @@ def disponibles(request):
     GET /api/adopciones/disponibles
     Lista paginada pública de animales publicados para adopción.
     """
-    docs = list(db.publicaciones().find({'estado': 'disponible'}, {'_id': 0}))
+    # Endpoint público: no se expone publicadoPorRut (dato personal del funcionario;
+    # minimización de datos, Ley 21.719).
+    docs = list(db.publicaciones().find(
+        {'estado': 'disponible'}, {'_id': 0, 'publicadoPorRut': 0}))
     return Response(paginar(docs, request))
 
 
