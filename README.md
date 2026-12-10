@@ -92,7 +92,7 @@ Luego, en ambos casos:
 | HU-08 | Como funcionario quiero subir archivos de seguimiento post-adopción, para registrar el estado del animal. | SebastianOrtegaV | funciona |
 | HU-09 | Como funcionario quiero evaluar las postulaciones, para aprobarlas o rechazarlas según los antecedentes del postulante. | KuroMint0 | funciona |
 | HU-10 | Como funcionario quiero registrar cuando un animal es devuelto, para que vuelva a estar disponible. | KuroMint0 | funciona |
-| HU-11 | Como funcionario quiero que al aprobar una adopción se actualice el RUT del tutor en el M1, para mantener la información centralizada y al día. | nnnnagato | funciona |
+| HU-11 | Como funcionario quiero que al aprobar una adopción se actualice el RUT del tutor en el M1, para mantener la información centralizada y al día. | nnnnagato | funciona (alcance acotado, ver nota) |
 | HU-12 | Como funcionario quiero que el sistema bloquee postulaciones de personas con prohibición de tenencia o que superen el límite de animales, para asegurar el cumplimiento legal. | KuroMint0 | funciona (alcance acotado, ver nota) |
 | HU-13 | Como funcionario quiero publicar solo animales con microchip, para asegurar su trazabilidad. | crimaxi | funciona |
 | HU-14 | Como funcionario quiero cerrar una adopción solo con 2 controles de seguimiento válidos, para garantizar el bienestar del animal. | crimaxi | funciona |
@@ -105,15 +105,28 @@ prohibición de tenencia: no exponen la edad ni la fecha de nacimiento, por lo q
 Se mantienen los dos bloqueos que sí se pueden verificar: prohibición de tenencia (409 `PROHIBICION_TENENCIA`) y
 más de 3 animales a cargo (409 `max_animales`).
 
+**Nota HU-11 (alcance de lo verificable):** al aprobar una postulación el módulo envía el nuevo tutor al M1 con
+`PATCH /api/registro/animales/{id}/tutor` y registra el resultado (HTTP 200, `ok`) en la colección `sincronizaciones`,
+con hasta 3 reintentos si el M1 no responde. El M1 simulado del núcleo acepta la llamada, pero no conserva el cambio:
+al consultar el animal después, `tutorRut` sigue con su valor original. Por eso el efecto no es visible en el M1 simulado,
+aunque el módulo cumple su parte del contrato.
+
 ## Endpoints (contrato del módulo)
 
 | Método y ruta | Perfil | Historia |
 |---|---|---|
 | `GET /api/adopciones/salud` | público | — |
-| `GET /api/adopciones/disponibles` | público | lista de animales publicados disponibles |
-| `POST /api/adopciones/publicaciones` | funcionario | HU-04/HU-13: publicar animal con microchip |
-| `POST /api/adopciones/postulaciones` | vecino | HU-01/HU-07: crear postulación |
-| `PATCH /api/adopciones/postulaciones/{id}/estado` | funcionario | HU-14: cerrar adopción con dos controles válidos |
+| `GET /api/adopciones/disponibles` | público | animales publicados y disponibles |
+| `GET /api/adopciones/mis-avisos` | público (pantalla; inicia sesión en el núcleo) | HU-06: bandeja de avisos |
+| `POST /api/adopciones/publicaciones` | funcionario | HU-04 y HU-13: publicar animal con microchip |
+| `GET /api/adopciones/postulaciones` | vecino (las suyas) o funcionario (todas; `?animalId=&estado=`) | HU-02 y HU-09: listar postulaciones |
+| `POST /api/adopciones/postulaciones` | vecino | HU-01, HU-03, HU-05, HU-07 y HU-12: postular con formulario |
+| `GET /api/adopciones/postulaciones/{id}` | funcionario o vecino dueño | HU-09: detalle de la postulación |
+| `PATCH /api/adopciones/postulaciones/{id}/estado` | funcionario | HU-09, HU-10, HU-11, HU-14, HU-15 y HU-16: evaluar, aprobar (envía el tutor al M1), devolver y cerrar |
+| `POST /api/adopciones/postulaciones/{id}/cancelar` | vecino dueño | HU-06: cancelar y recibir aviso |
+| `GET /api/adopciones/notificaciones` | autenticado | HU-06: listar avisos |
+| `PATCH /api/adopciones/notificaciones/{id}/leida` | autenticado | HU-06: marcar aviso como leído |
+| `POST /api/adopciones/sincronizaciones` | autenticado | HU-11: sincronizar el tutor con el M1 (uso manual) |
 | `GET /api/adopciones/postulaciones/{id}/seguimientos` | funcionario, jefatura | HU-08: listar controles |
 | `POST /api/adopciones/postulaciones/{id}/seguimientos` | funcionario | HU-08: registrar control |
 | `GET /api/adopciones/postulaciones/{id}/seguimientos/{controlId}/archivo` | funcionario, jefatura | HU-08: descargar evidencia |
