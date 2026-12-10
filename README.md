@@ -78,6 +78,27 @@ Luego, en ambos casos:
 | 11111111-1 | vecino | Postular |
 | 9876543-3 | vecino | Vecino con **prohibición de tenencia** (RN-04) |
 
+## Historias de usuario
+
+| ID | Historia | Responsable (GitHub) | Estado |
+|---|---|---|---|
+| HU-01 | Como vecino tutor quiero postular a un animal en adopción, para iniciar mi proceso de adopción. | SebastianOrtegaV | funciona |
+| HU-02 | Como vecino tutor quiero conocer el estado de mis postulaciones, para saber en qué etapa están. | crimaxi | funciona |
+| HU-03 | Como vecino tutor quiero mantener hasta dos postulaciones activas, para aumentar mis posibilidades de adoptar si una es rechazada. | crimaxi | funciona |
+| HU-04 | Como funcionario quiero publicar nuevos animales para adopción, para que los vecinos puedan verlos y postular. | crimaxi | funciona |
+| HU-05 | Como vecino tutor quiero postular aunque el animal ya tenga postulantes, para no perder la oportunidad si los demás son rechazados. | nnnnagato | funciona |
+| HU-06 | Como vecino tutor quiero que se me avise cuando una postulación sea cancelada, para estar al tanto de mis postulaciones. | nnnnagato | funciona |
+| HU-07 | Como vecino tutor quiero completar un formulario con datos de vivienda y consentimiento familiar, para formalizar mi solicitud cumpliendo la ley. | SebastianOrtegaV | funciona |
+| HU-08 | Como funcionario quiero subir archivos de seguimiento post-adopción, para registrar el estado del animal. | SebastianOrtegaV | funciona |
+| HU-09 | Como funcionario quiero evaluar las postulaciones, para aprobarlas o rechazarlas según los antecedentes del postulante. | KuroMint0 | funciona |
+| HU-10 | Como funcionario quiero registrar cuando un animal es devuelto, para que vuelva a estar disponible. | KuroMint0 | funciona |
+| HU-11 | Como funcionario quiero que al aprobar una adopción se actualice el RUT del tutor en el M1, para mantener la información centralizada y al día. | nnnnagato | funciona |
+| HU-12 | Como funcionario quiero que el sistema bloquee postulaciones de menores de edad, con prohibición de tenencia o que superen el límite de animales, para asegurar el cumplimiento legal. | KuroMint0 | parcial (el núcleo no expone la edad, por lo que no se valida "menor de edad") |
+| HU-13 | Como funcionario quiero publicar solo animales con microchip, para asegurar su trazabilidad. | crimaxi | funciona |
+| HU-14 | Como funcionario quiero cerrar una adopción solo con 2 controles de seguimiento válidos, para garantizar el bienestar del animal. | crimaxi | funciona |
+| HU-15 | Como funcionario quiero exigir justificación si la devolución ocurre tras 30 días, para registrar los motivos. | KuroMint0 | funciona |
+| HU-16 | Como funcionario quiero cerrar automáticamente la recepción de postulaciones al aprobar una adopción, para evitar que sigan postulando a un animal que ya tiene hogar. | SebastianOrtegaV | funciona |
+
 ## Endpoints (contrato del módulo)
 
 | Método y ruta | Perfil | Historia |
