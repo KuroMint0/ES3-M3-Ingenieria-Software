@@ -70,7 +70,8 @@ def calcular_animales_tutor(rut, datos_tutor):
     ids_m3 = set(
         db.postulaciones().distinct(
             'animalId',
-            {'postulanteRut': rut, 'estado': estados.ADOPCION_CONCRETADA},
+            {'postulanteRut': rut,
+             'estado': {'$in': [estados.ADOPCION_CONCRETADA, estados.ADOPCION_CERRADA]}},
         )
     )
     return max(cargo_m1, len(ids_m1 | ids_m3))
@@ -166,7 +167,15 @@ def procesar_cambio_estado(postulacion_id, nuevo_estado, funcionario_rut, token,
                 'El animal ya no está disponible para otra aprobación.',
             )
         cambios['fechaAprobacion'] = ahora_str
-        hu_eric.actualizar_tutor_m1(postulacion['animalId'], postulacion['postulanteRut'], token)
+        sync = hu_eric.actualizar_tutor_m1(postulacion['animalId'], postulacion['postulanteRut'], token)
+        cambios['sincronizacionM1'] = {
+            'sincronizacionId': sync.get('sincronizacionId'),
+            'tutorRut': postulacion['postulanteRut'],
+            'httpStatus': sync.get('httpStatus'),
+            'intentos': sync.get('intentos'),
+            'resultado': sync.get('resultado'),
+            'fecha': sync.get('fecha'),
+        }
         hu_eric.crear_notificacion(
             postulacion['postulanteRut'],
             f'Tu postulación {postulacion_id} para el animal {postulacion["animalId"]} fue APROBADA.',

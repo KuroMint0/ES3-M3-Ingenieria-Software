@@ -825,6 +825,10 @@
         agregarDetalle(dl, 'Otros animales', f.otrosAnimales ? 'Sí' : 'No');
         agregarDetalle(dl, 'Presencia de niños', f.presenciaNinos ? 'Sí' : 'No');
         agregarDetalle(dl, 'Consentimiento Ley 21.719', f.consentimientoFamiliar ? 'Aceptado' : 'No');
+        if (p.sincronizacionM1) {
+          const s = p.sincronizacionM1;
+          agregarDetalle(dl, 'Sincronización con M1 (HU-11)', `tutor ${s.tutorRut} enviado al M1 · HTTP ${s.httpStatus} · ${s.resultado} · ${s.intentos} intento(s)`);
+        }
 
         const select = document.getElementById('selectEstadoPost');
         select.replaceChildren();
@@ -874,7 +878,10 @@
           return;
         }
 
-        setStatus(evaluarStatus, `Postulación ${id} actualizada a "${data.estado}".`, 'ok');
+        const sincM1 = data.sincronizacionM1
+          ? ` Tutor enviado al M1: HTTP ${data.sincronizacionM1.httpStatus} (${data.sincronizacionM1.resultado}).`
+          : '';
+        setStatus(evaluarStatus, `Postulación ${id} actualizada a "${data.estado}".${sincM1}`, 'ok');
         await abrirDetallePostulacion(id);
         await cargarPostulaciones();
         await cargarDisponibles();
