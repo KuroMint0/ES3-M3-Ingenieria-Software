@@ -93,11 +93,17 @@ Luego, en ambos casos:
 | HU-09 | Como funcionario quiero evaluar las postulaciones, para aprobarlas o rechazarlas según los antecedentes del postulante. | KuroMint0 | funciona |
 | HU-10 | Como funcionario quiero registrar cuando un animal es devuelto, para que vuelva a estar disponible. | KuroMint0 | funciona |
 | HU-11 | Como funcionario quiero que al aprobar una adopción se actualice el RUT del tutor en el M1, para mantener la información centralizada y al día. | nnnnagato | funciona |
-| HU-12 | Como funcionario quiero que el sistema bloquee postulaciones de menores de edad, con prohibición de tenencia o que superen el límite de animales, para asegurar el cumplimiento legal. | KuroMint0 | parcial (el núcleo no expone la edad, por lo que no se valida "menor de edad") |
+| HU-12 | Como funcionario quiero que el sistema bloquee postulaciones de personas con prohibición de tenencia o que superen el límite de animales, para asegurar el cumplimiento legal. | KuroMint0 | funciona (alcance acotado, ver nota) |
 | HU-13 | Como funcionario quiero publicar solo animales con microchip, para asegurar su trazabilidad. | crimaxi | funciona |
 | HU-14 | Como funcionario quiero cerrar una adopción solo con 2 controles de seguimiento válidos, para garantizar el bienestar del animal. | crimaxi | funciona |
 | HU-15 | Como funcionario quiero exigir justificación si la devolución ocurre tras 30 días, para registrar los motivos. | KuroMint0 | funciona |
 | HU-16 | Como funcionario quiero cerrar automáticamente la recepción de postulaciones al aprobar una adopción, para evitar que sigan postulando a un animal que ya tiene hogar. | SebastianOrtegaV | funciona |
+
+**Nota HU-12 (cambio respecto del plan):** la historia original también bloqueaba a las personas menores de edad.
+Se acotó porque el núcleo (`GET /api/nucleo/usuarios/{rut}`) y el M1 solo entregan RUT, nombre, perfil y
+prohibición de tenencia: no exponen la edad ni la fecha de nacimiento, por lo que no es posible validarla.
+Se mantienen los dos bloqueos que sí se pueden verificar: prohibición de tenencia (409 `PROHIBICION_TENENCIA`) y
+más de 3 animales a cargo (409 `max_animales`).
 
 ## Endpoints (contrato del módulo)
 
