@@ -7,49 +7,133 @@
   <style>
     :root {
       color-scheme: light;
-      font-family: system-ui, sans-serif;
-      color: #203239;
+      --teal: #0f5d6b;
+      --teal-oscuro: #0a4651;
+      --teal-claro: #e3f1f2;
+      --acento: #e8913a;
+      --texto: #203239;
+      --suave: #53666b;
+      --borde: #d3e0e2;
+      --sombra: 0 2px 6px rgba(15, 93, 107, .08), 0 8px 24px rgba(15, 93, 107, .06);
+      --sombra-alta: 0 6px 14px rgba(15, 93, 107, .14), 0 16px 34px rgba(15, 93, 107, .10);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--texto);
       background: #f3f7f7;
     }
 
-    body { max-width: 960px; margin: 2rem auto; padding: 0 1rem; }
-    h1, h2 { color: #0f5d6b; }
+    * { box-sizing: border-box; }
+    body {
+      max-width: 1000px; margin: 0 auto; padding: 0 1rem 3rem;
+      background:
+        radial-gradient(900px 300px at 50% -80px, #d4ebed 0%, transparent 70%),
+        #f3f7f7;
+      min-height: 100vh;
+    }
+
+    /* Encabezado */
+    h1 {
+      color: #fff; text-align: center; margin: 0 -1rem 1.6rem; padding: 2rem 1rem 1.7rem;
+      font-size: clamp(1.5rem, 4vw, 2.1rem); letter-spacing: .02em;
+      background: linear-gradient(135deg, var(--teal-oscuro), var(--teal) 60%, #1b7f8e);
+      border-radius: 0 0 22px 22px; box-shadow: var(--sombra-alta);
+      animation: bajar .6s ease both;
+    }
+    h1::before { content: "🐾"; display: block; font-size: 1.6rem; margin-bottom: .2rem; animation: latido 2.8s ease-in-out infinite; }
+    h1::after { content: "Adopción responsable · Ley 21.020"; display: block; font-size: .85rem; font-weight: 400; opacity: .85; margin-top: .35rem; letter-spacing: .06em; }
+    h2 { color: var(--teal); }
+
+    /* Paneles */
     fieldset, .animal-card {
-      border: 1px solid #c9d6d8;
-      border-radius: 10px;
+      border: 1px solid var(--borde);
+      border-radius: 14px;
       background: #fff;
-      margin-bottom: 1rem;
-      padding: 1rem;
+      margin: 0 0 1.2rem;
+      padding: 1.1rem 1.3rem 1.3rem;
+      box-shadow: var(--sombra);
     }
-    legend { color: #0f5d6b; font-weight: 700; padding: 0 .4rem; }
+    fieldset { animation: subir .55s ease both; }
+    fieldset:nth-of-type(2) { animation-delay: .06s; }
+    fieldset:nth-of-type(3) { animation-delay: .12s; }
+    fieldset:nth-of-type(4) { animation-delay: .18s; }
+    legend {
+      color: #fff; background: var(--teal); font-weight: 600; font-size: .92rem;
+      padding: .3rem 1rem; border-radius: 999px; letter-spacing: .02em;
+    }
     label { display: block; font-weight: 600; margin-bottom: .4rem; }
-    input, select, textarea, button { border-radius: 6px; font: inherit; padding: .6rem .8rem; }
-    input, select, textarea { border: 1px solid #9aabad; max-width: 100%; background: #fff; }
-    button {
-      background: #0f5d6b;
-      border: 0;
-      color: #fff;
-      cursor: pointer;
+
+    /* Controles */
+    input, select, textarea, button { border-radius: 8px; font: inherit; padding: .6rem .9rem; }
+    input, select, textarea {
+      border: 1px solid #a9bbbe; max-width: 100%; background: #fff;
+      transition: border-color .2s, box-shadow .2s;
     }
-    button.sec { background: #53666b; }
-    button:disabled { cursor: wait; opacity: .65; }
-    form { display: grid; gap: .75rem; justify-items: start; }
+    input:focus, select:focus, textarea:focus, button:focus-visible {
+      outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(15, 93, 107, .22);
+    }
+    button {
+      background: var(--teal); border: 0; color: #fff; cursor: pointer; font-weight: 600;
+      transition: transform .15s ease, box-shadow .2s ease, background .2s ease;
+    }
+    button:hover:not(:disabled) { background: var(--teal-oscuro); transform: translateY(-1px); box-shadow: 0 4px 10px rgba(15, 93, 107, .3); }
+    button:active:not(:disabled) { transform: translateY(0); box-shadow: none; }
+    button.sec { background: #5d7479; }
+    button.sec:hover:not(:disabled) { background: #46595d; }
+    button:disabled { cursor: not-allowed; opacity: .55; }
+    .secundario { background: var(--teal-claro); color: var(--teal); border: 1px solid var(--teal); padding: .25rem .7rem; font-size: .85rem; }
+    .secundario:hover:not(:disabled) { background: var(--teal); color: #fff; }
+    form { display: grid; gap: .8rem; justify-items: start; }
     .login-fields { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
-    .check-label { display: flex; align-items: center; gap: .45rem; font-weight: 400; margin-bottom: 0; cursor: pointer; }
-    .help, .muted { color: #53666b; }
-    .status { min-height: 1.5rem; }
+    .check-label { display: flex; align-items: center; gap: .5rem; font-weight: 400; margin-bottom: 0; cursor: pointer; }
+    .check-label input { accent-color: var(--teal); width: 1.05rem; height: 1.05rem; }
+    .help, .muted { color: var(--suave); }
+    .help { font-size: .92rem; }
+    .status { min-height: 1.5rem; margin: .5rem 0 0; }
     .ok { color: #216b35; }
     .err { color: #a32121; }
-    .animal-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
-    .animal-card { margin: 0; }
-    .animal-card h3 { color: #0f5d6b; margin: 0 0 .35rem; }
-    .animal-card p { margin: .35rem 0; overflow-wrap: anywhere; }
-    .animal-card img { width: 100%; max-height: 220px; object-fit: cover; border-radius: 6px; margin: .5rem 0; }
-    .animal-card .estado-disponible { color: #216b35; font-weight: 600; }
-    .animal-card dl { display: grid; grid-template-columns: auto 1fr; gap: .35rem .7rem; }
-    .animal-card dt { font-weight: 600; }
-    .animal-card dd { margin: 0; overflow-wrap: anywhere; }
-    .estado-badge { display: inline-block; border-radius: 999px; font-size: .85rem; font-weight: 700; padding: .2rem .65rem; }
+    .status.ok, .status.err { animation: aparecer .35s ease; }
+
+    /* Tarjetas: contenido centrado y ordenado */
+    .animal-grid { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); margin-top: .8rem; }
+    .animal-card {
+      margin: 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: .15rem;
+      border-top: 4px solid var(--acento);
+      transition: transform .25s ease, box-shadow .25s ease;
+      animation: subir .5s ease both;
+    }
+    .animal-grid .animal-card:hover { transform: translateY(-4px); box-shadow: var(--sombra-alta); }
+    .animal-grid .animal-card:nth-child(2) { animation-delay: .06s; }
+    .animal-grid .animal-card:nth-child(3) { animation-delay: .12s; }
+    .animal-grid .animal-card:nth-child(4) { animation-delay: .18s; }
+    .animal-grid .animal-card:nth-child(n+5) { animation-delay: .24s; }
+    .animal-card h3 { color: var(--teal); margin: 0 0 .15rem; font-size: 1.15rem; width: 100%; }
+    .animal-card p { margin: .3rem 0; overflow-wrap: anywhere; width: 100%; }
+    .animal-card .muted { font-size: .88rem; letter-spacing: .02em; }
+    .animal-card .estado-badge, .animal-card > p:has(> .estado-badge) { align-self: center; }
+    .animal-card img { width: 100%; height: 190px; max-height: 220px; object-fit: cover; border-radius: 10px; margin: .5rem 0; transition: transform .35s ease; }
+    .animal-card:hover img { transform: scale(1.03); }
+    .animal-card .estado-disponible {
+      display: inline-block; width: auto; background: #dff3e4; color: #216b35; font-weight: 700; font-size: .82rem;
+      padding: .2rem .75rem; border-radius: 999px;
+    }
+    .animal-card dl {
+      display: grid; grid-template-columns: auto 1fr; gap: .4rem .8rem; width: 100%; margin: .5rem 0 0;
+      text-align: left; background: #f6fafa; border-radius: 10px; padding: .7rem .8rem;
+    }
+    .animal-card dt { font-weight: 600; color: var(--suave); font-size: .88rem; }
+    .animal-card dd { margin: 0; min-width: 0; overflow-wrap: break-word; font-size: .9rem; font-variant-numeric: tabular-nums; }
+    /* Orden visual fijo: nombre, código, estado, foto, descripción, datos, acciones */
+    .animal-card > h3 { order: 1; }
+    .animal-card > .muted { order: 2; }
+    .animal-card > .estado-disponible { order: 3; }
+    .animal-card > img { order: 4; }
+    .animal-card > p { order: 5; }
+    .animal-card > dl { order: 6; }
+    .animal-card > button, .animal-card > .login-fields { order: 7; margin-top: auto; }
+    .animal-card > button { margin-top: .8rem; }
+    .animal-card > .login-fields { justify-content: center; padding-top: .8rem; width: 100%; }
+
+    /* Estados */
+    .estado-badge { display: inline-block; border-radius: 999px; font-size: .85rem; font-weight: 700; padding: .25rem .8rem; }
     .estado-recibida { background: #fff3cd; color: #765600; }
     .estado-en-evaluacion { background: #dceeff; color: #124c7a; }
     .estado-aprobada { background: #dff3e4; color: #216b35; }
@@ -58,12 +142,26 @@
     .estado-devuelto { background: #ffe8d2; color: #8a4300; }
     .estado-cancelada { background: #e8ecef; color: #46545c; }
     .estado-desconocido { background: #ece7f5; color: #493c63; }
-    .panel-detalle { margin-top: 1rem; background: #f8fbfb; border-color: #9aabad; }
-    .panel-alerta { margin-top: 1rem; background: #fff8e6; border-color: #e0a800; }
+
+    /* Paneles de detalle */
+    .panel-detalle { margin-top: 1rem; background: #f8fbfb; border-color: #9aabad; align-items: stretch; text-align: left; }
+    .panel-alerta { margin-top: 1rem; background: #fff8e6; border-color: #e0a800; align-items: stretch; text-align: left; }
     [hidden] { display: none !important; }
-    .secundario { background: #eef3f5; color: #0f5d6b; border: 1px solid #0f5d6b; padding: .25rem .6rem; font-size: .85rem; }
     .seguimiento-lista { padding-left: 1.25rem; }
     .seguimiento-lista li { margin-bottom: .75rem; }
+
+    @keyframes subir { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    @keyframes bajar { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+    @keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes latido { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+
+    @media (max-width: 520px) {
+      fieldset { padding: .9rem .9rem 1.1rem; }
+      .animal-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -114,7 +212,7 @@
 
   <!-- Panel Vecino: Formulario de postulación y bloqueo automático (HU-12) -->
   <fieldset id="postularPanel" hidden>
-    <legend>2. Postular a adopción</legend>
+    <legend>3. Postular a adopción</legend>
     <p class="help">Completa los datos de tu hogar para enviar la solicitud. Se validará tu historial en M1 antes de registrar.</p>
     <form id="postularForm">
       <div>
@@ -174,6 +272,7 @@
       <button id="anteriorMisPostulaciones" type="button" class="sec" disabled>Anterior</button>
       <span id="paginaMisPostulaciones" class="muted">Página 1 de 1</span>
       <button id="siguienteMisPostulaciones" type="button" class="sec" disabled>Siguiente</button>
+      <a href="/api/adopciones/mis-avisos" target="_blank" rel="noopener">Ver mis avisos y cancelar postulaciones</a>
     </div>
     <p id="estadoMisPostulaciones" class="status" role="status" aria-live="polite"></p>
     <div id="misPostulacionesCards" class="animal-grid"></div>
@@ -206,7 +305,7 @@
 
   <!-- Panel Funcionario: Evaluación de postulaciones (HU-09) y Devoluciones (HU-10 / HU-15) -->
   <fieldset id="evaluarPanel" hidden>
-    <legend>3. Evaluar postulaciones y devoluciones</legend>
+    <legend>4. Evaluar postulaciones y devoluciones</legend>
     <div class="login-fields">
       <input id="filtroAnimalPost" type="text" placeholder="Filtrar por animalId (opcional)">
       <button id="cargarPostulacionesBtn" type="button">Cargar postulaciones</button>
