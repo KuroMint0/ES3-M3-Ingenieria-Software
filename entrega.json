@@ -36,7 +36,7 @@
     {
       "id": "HU-02",
       "titulo": "Conocer el estado de mis postulaciones",
-      "responsable": "KuroMint0",
+      "responsable": "crimaxi",
       "verificacion": {
         "metodo": "GET",
         "ruta": "/api/adopciones/postulaciones/P-DEMO-0002",
@@ -47,7 +47,7 @@
     {
       "id": "HU-03",
       "titulo": "Mantener hasta dos postulaciones activas al mismo tiempo",
-      "responsable": "SebastianOrtegaV",
+      "responsable": "crimaxi",
       "verificacion": {
         "metodo": "POST",
         "ruta": "/api/adopciones/postulaciones",
@@ -80,7 +80,7 @@
     {
       "id": "HU-05",
       "titulo": "Postular a un animal aunque ya tenga postulantes",
-      "responsable": "SebastianOrtegaV",
+      "responsable": "nnnnagato",
       "verificacion": {
         "metodo": "POST",
         "ruta": "/api/adopciones/postulaciones",
@@ -133,7 +133,7 @@
     {
       "id": "HU-08",
       "titulo": "Registrar seguimiento posterior a la adopción",
-      "responsable": "KuroMint0",
+      "responsable": "SebastianOrtegaV",
       "verificacion": {
         "metodo": "POST",
         "ruta": "/api/adopciones/postulaciones/P-DEMO-0002/seguimientos",
@@ -214,7 +214,7 @@
     {
       "id": "HU-14",
       "titulo": "Cerrar adopción únicamente con al menos dos controles de seguimiento válidos",
-      "responsable": "SebastianOrtegaV",
+      "responsable": "crimaxi",
       "verificacion": {
         "metodo": "PATCH",
         "ruta": "/api/adopciones/postulaciones/P-DEMO-0002/estado",
@@ -241,7 +241,7 @@
     {
       "id": "HU-16",
       "titulo": "Cerrar automáticamente la recepción de nuevas postulaciones al aprobar una adopción",
-      "responsable": "KuroMint0",
+      "responsable": "SebastianOrtegaV",
       "verificacion": {
         "metodo": "PATCH",
         "ruta": "/api/adopciones/postulaciones/P-DEMO-0001/estado",
