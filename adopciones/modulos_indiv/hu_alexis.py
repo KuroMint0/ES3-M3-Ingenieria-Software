@@ -242,6 +242,26 @@ def procesar_cambio_estado(postulacion_id, nuevo_estado, funcionario_rut, token,
 
     return db.postulaciones().find_one({'postulacionId': postulacion_id}, {'_id': 0})
 
+def agregar_nombre_postulante(docs, token):
+    """Agrega postulanteNombre (consultado en el núcleo) a cada postulación, solo para
+    mostrarlo al funcionario: no se guarda en la base. Si el núcleo no responde, se omite
+    y el front muestra 'No informado'."""
+    nombres = {}
+    for doc in docs:
+        rut = doc.get('postulanteRut')
+        if not rut or doc.get('postulanteNombre'):
+            continue
+        if rut not in nombres:
+            try:
+                resp = nucleo.obtener_usuario(rut, token)
+                datos = resp.json() if resp.status_code == 200 else {}
+                nombres[rut] = datos.get('nombre') if isinstance(datos, dict) else None
+            except (nucleo.NucleoNoDisponible, ValueError):
+                nombres[rut] = None
+        if nombres[rut]:
+            doc['postulanteNombre'] = nombres[rut]
+    return docs
+
 # ENDPOINTS
 
 @api_view(['GET', 'POST'])
@@ -271,7 +291,9 @@ def postulaciones(request):
         animal_id = request.query_params.get('animalId')
         estado = request.query_params.get('estado')
         lista = listar_postulaciones_formulario(animal_id=animal_id, estado=estado)
-        return Response(paginar(lista, request))
+        pagina = paginar(lista, request)
+        agregar_nombre_postulante(pagina.get('datos', []), request.token)
+        return Response(pagina)
 
     # --- HU-01/HU-07: guardar la postulación con su formulario completo ---
     if perfil != 'vecino':
@@ -298,6 +320,8 @@ def detalle_postulacion(request, postulacion_id):
     if request.usuario.get('perfil') == 'vecino' and doc.get('postulanteRut') != request.usuario.get('rut'):
         return error(403, 'PERFIL_NO_AUTORIZADO', 'Solo puedes consultar tus propias postulaciones (RN-05).')
 
+    if request.usuario.get('perfil') == 'funcionario':
+        agregar_nombre_postulante([doc], request.token)
     doc['estadosDisponibles'] = list(estados.TRANSICIONES.get(doc.get('estado'), []))
     return Response(doc, status=200)
 

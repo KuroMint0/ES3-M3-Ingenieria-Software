@@ -32,18 +32,18 @@
 
     /* Encabezado */
     h1 {
-      color: #fff; text-align: center; margin: 0 -1rem 1.6rem; padding: 2rem 1rem 1.7rem;
-      font-size: clamp(1.5rem, 4vw, 2.1rem); letter-spacing: .02em;
+      color: #fff; text-align: center; margin: 0 -1rem 0; padding: 1.1rem 1rem 1rem;
+      font-size: clamp(1.25rem, 3.4vw, 1.7rem); letter-spacing: .02em;
       background: linear-gradient(135deg, var(--teal-oscuro), var(--teal) 60%, #1b7f8e);
       border-radius: 0 0 22px 22px; box-shadow: var(--sombra-alta);
       animation: bajar .6s ease both;
     }
-    h1::before { content: "🐾"; display: block; font-size: 1.6rem; margin-bottom: .2rem; animation: latido 2.8s ease-in-out infinite; }
-    h1::after { content: "Adopción responsable · Ley 21.020"; display: block; font-size: .85rem; font-weight: 400; opacity: .85; margin-top: .35rem; letter-spacing: .06em; }
+    h1::before { content: "🐾"; display: inline-block; margin-right: .5rem; animation: latido 2.8s ease-in-out infinite; }
+    h1::after { content: "Adopción responsable · Ley 21.020"; display: block; font-size: .8rem; font-weight: 400; opacity: .85; margin-top: .2rem; letter-spacing: .06em; }
     h2 { color: var(--teal); }
 
     /* Paneles */
-    fieldset, .animal-card {
+    fieldset, section[data-tab], .animal-card {
       border: 1px solid var(--borde);
       border-radius: 14px;
       background: #fff;
@@ -51,10 +51,7 @@
       padding: 1.1rem 1.3rem 1.3rem;
       box-shadow: var(--sombra);
     }
-    fieldset { animation: subir .55s ease both; }
-    fieldset:nth-of-type(2) { animation-delay: .06s; }
-    fieldset:nth-of-type(3) { animation-delay: .12s; }
-    fieldset:nth-of-type(4) { animation-delay: .18s; }
+    fieldset.tab-activa, section.tab-activa { animation: subir .4s ease both; }
     legend {
       color: #fff; background: var(--teal); font-weight: 600; font-size: .92rem;
       padding: .3rem 1rem; border-radius: 999px; letter-spacing: .02em;
@@ -150,14 +147,55 @@
     .seguimiento-lista { padding-left: 1.25rem; }
     .seguimiento-lista li { margin-bottom: .75rem; }
 
+    /* Navegación por pestañas (cada perfil ve solo lo suyo) */
+    [data-tab]:not(.tab-activa) { display: none !important; }
+    #tabs {
+      position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: .35rem;
+      overflow-x: auto; scrollbar-width: none; margin: 0 -1rem 1rem; padding: .55rem 1rem;
+      background: rgba(243, 247, 247, .92); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--borde); animation: aparecer .5s ease both;
+    }
+    #tabs::-webkit-scrollbar { display: none; }
+    #tabs .tab {
+      background: transparent; color: var(--suave); border-radius: 999px; padding: .45rem 1rem;
+      white-space: nowrap; font-size: .92rem; box-shadow: none; transform: none;
+    }
+    #tabs .tab:hover:not(:disabled) { background: var(--teal-claro); color: var(--teal); transform: none; box-shadow: none; }
+    #tabs .tab[aria-selected="true"] { background: var(--teal); color: #fff; box-shadow: 0 3px 8px rgba(15, 93, 107, .3); }
+    #tabs .espacio { flex: 1 1 auto; }
+    #tabs .chip {
+      white-space: nowrap; font-size: .82rem; color: var(--teal); background: #fff;
+      border: 1px solid var(--borde); border-radius: 999px; padding: .3rem .8rem;
+    }
+    #tabs .salir { background: transparent; color: #a32121; border: 1px solid #e3b9b9; padding: .3rem .8rem; font-size: .82rem; }
+    #tabs .salir:hover:not(:disabled) { background: #fbe1e1; color: #a32121; transform: none; box-shadow: none; }
+
+    /* Formularios compactos en dos columnas */
+    #loginForm { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .8rem; }
+    #publicarForm, #postularForm, #formSeguimiento, #formPostulacion {
+      grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem 1.2rem; justify-items: stretch;
+    }
+    #publicarForm input, #publicarForm textarea, #postularForm input[type="text"], #postularForm select,
+    #formSeguimiento input[type="text"], #formPostulacion select, #segPostulacion { width: 100%; }
+    #publicarForm > div:nth-child(3), #publicarForm > button, #postularForm > button,
+    #formSeguimiento > button, #formPostulacion > h3, #formPostulacion > label:nth-of-type(n+4) { grid-column: 1 / -1; }
+    #publicarForm > button, #postularForm > button, #formSeguimiento > button,
+    #formPostulacion > button { justify-self: start; }
+    .login-fields input[type="text"] { min-width: 230px; }
+    .login-fields a { color: var(--teal); font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--acento); padding-bottom: 1px; }
+    .login-fields a:hover { color: var(--teal-oscuro); border-bottom-color: var(--teal); }
+    section[data-tab] > h2 { margin: 0 0 .8rem; font-size: 1.15rem; }
+
     @keyframes subir { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
     @keyframes bajar { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
     @keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
     @keyframes latido { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
 
     @media (max-width: 520px) {
-      fieldset { padding: .9rem .9rem 1.1rem; }
+      fieldset, section[data-tab] { padding: .9rem .9rem 1.1rem; }
       .animal-grid { grid-template-columns: 1fr; }
+      #publicarForm, #postularForm, #formSeguimiento, #formPostulacion { grid-template-columns: 1fr; }
+      #tabs .chip { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -166,9 +204,10 @@
 </head>
 <body>
   <h1>Módulo 3 · Adopciones</h1>
+  <nav id="tabs" aria-label="Secciones"></nav>
 
-  <fieldset>
-    <legend>1. Iniciar sesión</legend>
+  <fieldset data-tab="sesion">
+    <legend>Iniciar sesión</legend>
     <form id="loginForm">
       <div class="login-fields">
         <input id="rut" name="rut" placeholder="RUT (ej: 17777777-3)" value="17777777-3" autocomplete="username" required>
@@ -185,8 +224,8 @@
     <p id="estadoSesion" class="status" role="status" aria-live="polite"></p>
   </fieldset>
 
-  <fieldset id="publicarPanel" hidden>
-    <legend>2. Publicar animal para adopción</legend>
+  <fieldset id="publicarPanel" data-tab="publicar" hidden>
+    <legend>Publicar animal para adopción</legend>
     <p class="help">Ingresa el identificador del M1. El estado del microchip se consulta allí y no puede modificarse manualmente.</p>
     <form id="publicarForm">
       <div>
@@ -211,8 +250,8 @@
   </fieldset>
 
   <!-- Panel Vecino: Formulario de postulación y bloqueo automático (HU-12) -->
-  <fieldset id="postularPanel" hidden>
-    <legend>3. Postular a adopción</legend>
+  <fieldset id="postularPanel" data-tab="postular" hidden>
+    <legend>Postular a adopción</legend>
     <p class="help">Completa los datos de tu hogar para enviar la solicitud. Se validará tu historial en M1 antes de registrar.</p>
     <form id="postularForm">
       <div>
@@ -237,7 +276,7 @@
   </fieldset>
 
   <!-- HU-01 y HU-07: formulario validado por el servidor (Sebastián) -->
-  <fieldset id="postulacionHuPanel" hidden>
+  <fieldset id="postulacionHuPanel" data-tab="postular" hidden>
     <legend>Postulación con formulario de adopción</legend>
     <button type="button" onclick="cargarAnimales()">Ver animales para postular</button>
     <p id="avisoPostular" class="status"></p>
@@ -265,7 +304,7 @@
     </form>
   </fieldset>
 
-  <fieldset id="misPostulacionesPanel" hidden>
+  <fieldset id="misPostulacionesPanel" data-tab="mis" hidden>
     <legend>Mis Postulaciones</legend>
     <div class="login-fields">
       <button id="refrescarMisPostulaciones" type="button">Actualizar</button>
@@ -279,7 +318,7 @@
   </fieldset>
 
   <!-- HU-08: seguimiento posterior y descarga de evidencia -->
-  <fieldset id="seguimientoHuPanel" hidden>
+  <fieldset id="seguimientoHuPanel" data-tab="seguimiento" hidden>
     <legend>Seguimiento posterior a la adopción</legend>
     <label>Código de postulación
       <input id="segPostulacion" placeholder="ej: P-000002">
@@ -304,8 +343,8 @@
   </fieldset>
 
   <!-- Panel Funcionario: Evaluación de postulaciones (HU-09) y Devoluciones (HU-10 / HU-15) -->
-  <fieldset id="evaluarPanel" hidden>
-    <legend>4. Evaluar postulaciones y devoluciones</legend>
+  <fieldset id="evaluarPanel" data-tab="evaluar" hidden>
+    <legend>Evaluar postulaciones y devoluciones</legend>
     <div class="login-fields">
       <input id="filtroAnimalPost" type="text" placeholder="Filtrar por animalId (opcional)">
       <button id="cargarPostulacionesBtn" type="button">Cargar postulaciones</button>
@@ -339,7 +378,7 @@
     </div>
   </fieldset>
 
-  <section aria-labelledby="disponiblesTitulo">
+  <section data-tab="disponibles" aria-labelledby="disponiblesTitulo">
     <h2 id="disponiblesTitulo">Animales disponibles</h2>
     <button id="recargarButton" type="button">Actualizar disponibles</button>
     <p id="estadoDisponibles" class="status" role="status" aria-live="polite"></p>
@@ -420,6 +459,68 @@
       return token ? { 'Authorization': `Bearer ${token}` } : {};
     }
 
+    const ETIQUETAS_TAB = {
+      sesion: 'Sesión', publicar: 'Publicar', evaluar: 'Evaluar',
+      seguimiento: 'Seguimiento', postular: 'Postular', mis: 'Mis postulaciones',
+      disponibles: 'Disponibles'
+    };
+    const TABS_POR_PERFIL = {
+      funcionario: ['evaluar', 'publicar', 'seguimiento', 'disponibles'],
+      jefatura: ['seguimiento', 'disponibles'],
+      vecino: ['postular', 'mis', 'disponibles'],
+      anonimo: ['sesion', 'disponibles']
+    };
+    let tabActual = null;
+    let perfilDeTabs;
+
+    function mostrarTab(id) {
+      const cambia = id !== tabActual;
+      tabActual = id;
+      if (cambia && id === 'evaluar' && perfil === 'funcionario') cargarPostulaciones();
+      document.querySelectorAll('[data-tab]').forEach((el) => {
+        el.classList.toggle('tab-activa', el.dataset.tab === id);
+      });
+      document.querySelectorAll('#tabs .tab').forEach((b) => {
+        b.setAttribute('aria-selected', b.dataset.ir === id ? 'true' : 'false');
+      });
+    }
+
+    function construirTabs() {
+      const clave = perfil && TABS_POR_PERFIL[perfil] ? perfil : 'anonimo';
+      const ids = TABS_POR_PERFIL[clave];
+      const cambioPerfil = perfilDeTabs !== perfil;
+      perfilDeTabs = perfil;
+      const nav = document.getElementById('tabs');
+      nav.replaceChildren();
+      for (const id of ids) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tab';
+        b.dataset.ir = id;
+        b.setAttribute('role', 'tab');
+        b.textContent = ETIQUETAS_TAB[id];
+        b.addEventListener('click', () => mostrarTab(id));
+        nav.appendChild(b);
+      }
+      if (perfil) {
+        let nombre = '';
+        try { nombre = (JSON.parse(sessionStorage.getItem(CLAVE_SESION) || 'null') || {}).nombre || ''; } catch { /* sin nombre */ }
+        const espacio = document.createElement('span');
+        espacio.className = 'espacio';
+        const chip = document.createElement('span');
+        chip.className = 'chip';
+        chip.textContent = `${nombre || 'Usuario'} · ${perfil}`;
+        const salir = document.createElement('button');
+        salir.type = 'button';
+        salir.className = 'salir';
+        salir.textContent = 'Salir';
+        salir.addEventListener('click', () => cerrarSesion());
+        nav.append(espacio, chip, salir);
+      }
+      if (cambioPerfil || !ids.includes(tabActual)) tabActual = null;
+      mostrarTab(tabActual || ids[0]);
+    }
+
     function actualizarPanelesPorPerfil() {
       const esFuncionario = perfil === 'funcionario';
       const esVecino = perfil === 'vecino';
@@ -442,6 +543,7 @@
       if (!esVecino) {
         document.getElementById('misPostulacionesCards').replaceChildren();
       }
+      construirTabs();
     }
 
     loginForm.addEventListener('submit', async (event) => {
@@ -661,7 +763,9 @@
           const details = document.createElement('dl');
           agregarDetalle(details, 'Postulante', `${p.postulanteNombre || 'No informado'} (${p.postulanteRut})`);
           agregarDetalle(details, 'Estado', valorAnimal(p, 'estado'));
-          agregarDetalle(details, 'Fecha', valorAnimal(p, 'fechaPostulacion'));
+          const fechaPost = new Date(p.fechaPostulacion);
+          agregarDetalle(details, 'Fecha', p.fechaPostulacion && !Number.isNaN(fechaPost.getTime())
+            ? fechaPost.toLocaleString('es-CL') : valorAnimal(p, 'fechaPostulacion'));
 
           const acciones = document.createElement('div');
           acciones.className = 'login-fields';
@@ -1287,6 +1391,7 @@
       }
     }
 
+    construirTabs();
     cargarDisponibles();
   </script>
 </body>
