@@ -6,6 +6,12 @@ Módulo de Adopciones: publicar animales disponibles, registrar postulaciones de
 vecinos, evaluarlas (aprobar/rechazar), concretar la adopción (actualizando el tutor
 en el Módulo 1) y hacer el seguimiento posterior.
 
+**Video**
+> https://youtu.be/CNEC3Dc3Myk
+
+**Presentación**
+> https://docs.google.com/presentation/d/1hSqpEJPc1LAWP-Zf6gS4g71uDDYoh33x/edit?usp=drive_link&ouid=101004661353703582285&rtpof=true&sd=true
+
 ## Stack
 
 - **Python 3.11+** · **Django 5 + Django REST Framework** (API REST)
