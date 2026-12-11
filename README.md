@@ -9,6 +9,9 @@ en el Módulo 1) y hacer el seguimiento posterior.
 **Video**
 > https://youtu.be/CNEC3Dc3Myk
 
+**Commit mostrado en el video**
+> `2945e56c2bbdcd51d89cdae60ecb58a458c80be7`
+
 **Presentación**
 > https://docs.google.com/presentation/d/1hSqpEJPc1LAWP-Zf6gS4g71uDDYoh33x/edit?usp=drive_link&ouid=101004661353703582285&rtpof=true&sd=true
 
